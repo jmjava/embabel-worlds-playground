@@ -1,6 +1,6 @@
 # Test Results & Embabel Worlds Demonstration
 
-**Last run:** 2026-10-18 (Cloud Agent VM + local dev re-run)  
+**Last run:** 2026-12-30 (Cloud Agent VM + local re-run)  
 **Environment:** Ubuntu Linux, Python 3.12, OpenJDK 21, Maven 3.8+, Google Chrome or Playwright Chromium (CI)
 
 This document summarizes automated test outcomes for the **Buying Planner** POC and maps what each layer demonstrates about **Embabel Agents** and **Embabel Worlds**.

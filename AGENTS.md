@@ -2,7 +2,7 @@
 
 ## Cloud Environment and local parity
 
-Cursor Cloud Agents use **`.cursor/environment.json`**. The **`install`** command runs `.cursor/install.sh` during each Build; **`start`** runs `.cursor/start.sh` on every agent boot and brings up the fixture demo.
+Cursor Cloud Agents use **`.cursor/environment.json`**. The **`install`** command runs `.cursor/install.sh` during each Build; **`start`** runs `.cursor/start.sh` on every agent boot and brings up the fixture demo. Start skips Docker when it is not installed, so a missing `docker` service cannot fail boot.
 
 **Replicate the Cloud setup on your machine:**
 

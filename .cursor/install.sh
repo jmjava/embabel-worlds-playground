@@ -27,8 +27,12 @@ install_system_deps() {
   fi
 
   local pkgs=()
-  command -v python3 >/dev/null 2>&1 || pkgs+=(python3 python3-pip)
-  python3 -c "import venv" >/dev/null 2>&1 || pkgs+=(python3-venv)
+  if ! command -v python3 >/dev/null 2>&1; then
+    pkgs+=(python3 python3-pip python3-venv)
+  else
+    python3 -c "import venv, ensurepip" >/dev/null 2>&1 || pkgs+=(python3-venv)
+    python3 -m pip --version >/dev/null 2>&1 || pkgs+=(python3-pip)
+  fi
   command -v java >/dev/null 2>&1 || pkgs+=(openjdk-21-jdk)
   command -v mvn >/dev/null 2>&1 || pkgs+=(maven)
   command -v node >/dev/null 2>&1 || pkgs+=(nodejs)

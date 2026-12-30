@@ -22,28 +22,30 @@ wait_http() {
   return 1
 }
 
+docker_ready() {
+  docker info >/dev/null 2>&1 || sudo docker info >/dev/null 2>&1
+}
+
 start_docker_if_present() {
   command -v docker >/dev/null 2>&1 || return 0
-  if sudo docker info >/dev/null 2>&1; then
+  if docker_ready; then
     return 0
   fi
-  if command -v service >/dev/null 2>&1 && [[ -x /usr/sbin/service || -x /usr/bin/service ]]; then
-    sudo service docker start
-  elif command -v dockerd >/dev/null 2>&1; then
+  if command -v service >/dev/null 2>&1; then
+    sudo service docker start >/dev/null 2>&1 || true
+  fi
+  if ! docker_ready && command -v dockerd >/dev/null 2>&1; then
     sudo dockerd >/tmp/dockerd.log 2>&1 &
-  else
-    echo "docker is installed but the daemon could not be started" >&2
-    return 1
   fi
   local _
-  for _ in $(seq 1 30); do
-    if sudo docker info >/dev/null 2>&1; then
+  for _ in $(seq 1 15); do
+    if docker_ready; then
       return 0
     fi
     sleep 1
   done
-  echo "Docker daemon did not become ready" >&2
-  return 1
+  echo "Docker is installed but the daemon is not ready; continuing with the fixture demo" >&2
+  return 0
 }
 
 start_buying_demo() {
