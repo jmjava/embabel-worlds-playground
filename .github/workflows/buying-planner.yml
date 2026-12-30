@@ -59,7 +59,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Python venv support
-        run: sudo apt-get update && sudo apt-get install -y python3.12-venv
+        run: python3 -c "import venv, ensurepip"
       - name: Install npm deps
         run: npm ci
       - name: Install Playwright Chromium
