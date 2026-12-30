@@ -2,7 +2,7 @@
 
 ## Cloud Environment and local parity
 
-Cursor Cloud Agents use **`.cursor/environment.json`**. The **`install`** command runs during each Build; **`terminals`** start the demo when an agent session begins.
+Cursor Cloud Agents use **`.cursor/environment.json`**. The **`install`** command runs `.cursor/install.sh` during each Build; **`start`** runs `.cursor/start.sh` on every agent boot and brings up the fixture demo.
 
 **Replicate the Cloud setup on your machine:**
 
@@ -45,9 +45,14 @@ Optional: **`OPENAI_API_KEY`** for `bash buying-planner/run-demo.sh --with-agent
 
 ### Dashboard sync
 
-If you previously configured the environment only in the Cursor dashboard, commit and merge **`.cursor/environment.json`** so team and Cloud Agents resolve the same install script (repo config overrides personal defaults).
+Cloud install and start must call the repo scripts, not a hardcoded project folder:
 
-**Refresh the Cloud Build:** Cursor → Cloud Agents → your environment → **Builds** → **Trigger build**. Pushes to `main` also schedule recurring rebuilds when the active Build is stale.
+```bash
+bash .cursor/install.sh
+bash .cursor/start.sh
+```
+
+`.cursor/resolve-root.sh` finds the checkout at `/workspace` or `/agent/repos/embabel-worlds-playground`. `bash scripts/check-cloud-env.sh` fails CI if a stale `cr-buying-planner` path returns.
 
 ## Secret scanning (local)
 

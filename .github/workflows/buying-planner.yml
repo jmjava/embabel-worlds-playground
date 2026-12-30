@@ -7,16 +7,27 @@ on:
     paths:
       - "buying-planner/**"
       - ".github/workflows/buying-planner.yml"
+      - ".cursor/**"
+      - "scripts/**"
+      - "PLAYGROUND.md"
+      - "AGENTS.md"
   pull_request:
     paths:
       - "buying-planner/**"
       - ".github/workflows/buying-planner.yml"
       - ".cursor/**"
-      - "scripts/verify-local.sh"
+      - "scripts/**"
       - "PLAYGROUND.md"
       - "AGENTS.md"
 
 jobs:
+  cloud-env-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Cloud Agent scripts
+        run: bash scripts/check-cloud-env.sh
+
   agent-unit-tests:
     runs-on: ubuntu-latest
     defaults:
