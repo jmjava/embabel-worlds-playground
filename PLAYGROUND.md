@@ -13,7 +13,7 @@ bash scripts/verify-local.sh
 
 Details: [AGENTS.md](AGENTS.md).
 
-## Verified automatically (2026-10-18)
+## Verified automatically (2026-12-30)
 
 | Suite | Command | Result |
 | --- | --- | --- |

@@ -4,6 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PLANNER="${ROOT}/buying-planner"
 
+bash "${ROOT}/scripts/check-cloud-env.sh"
+
 echo "=== Playwright fixture console ==="
 cd "${PLANNER}"
 npm test
